@@ -92,7 +92,10 @@ public struct SymbolPickerView: View {
             .labelStyle(SidebarLabelStyle(isCompact: isSidebarCompact))
             .onGeometryChange(for: Bool.self) { $0.size.width < 120 } action: { isSidebarCompact = $0 }
             #if os(macOS)
-            .navigationSplitViewColumnWidth(min: 56, ideal: 180, max: 280)
+            // A standard sidebar's width, and never wider: the split view
+            // opened the sidebar at its maximum (280) in a hosted sheet, so the
+            // longest category title sets the cap and the grid keeps the rest.
+            .navigationSplitViewColumnWidth(min: 56, ideal: 180, max: 180)
             #endif
         } detail: {
             // Main content area - ScrollView with floating toolbar
